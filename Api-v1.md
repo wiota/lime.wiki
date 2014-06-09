@@ -33,40 +33,7 @@
 
 ```
 
-------------------------------------------------
-
-**`/body/{id}`**
-```
-{
-  "_id": "abcdef124567890", 
-  "_cls": "Vertex.Category",
-  "title": "Sculpture", 
-  "slug": "sculpture", 
-  "predset": [],
-  "succset": [
-    {
-      "_cls": "Vertex.Work",
-      "_id": "abcdef124567890"
-      "slug": "work-title-1", 
-      "title": "Work Title 1"
-    }, 
-    {
-      "_cls": "Vertex.Category",
-      "_id": "abcdef124567890"
-      "slug": "category-1", 
-      "title": "Category 1"
-    },
-    {
-      "_cls": "Vertex.Tag",
-      "_id": "abcdef124567890"
-      "slug": "tag-1", 
-      "title": "Tag 1"
-    }
-  ]
-}
-```
-
-**`PUT /category/{id}/succset`**
+**`PUT /body/succset`**
 
 ------------------------------------------------
 
