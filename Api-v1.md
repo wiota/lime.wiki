@@ -1,20 +1,87 @@
 # api v1
 /api/v1
 
-## subsets
+## Vertices
+
+**`/body/`**
+```
+{
+  "owner": "abcdef124567890",
+  "_cls": "Vertex.Portfolio",
+  "_id": "abcdef124567890"
+  "succset": [
+    {
+      "_cls": "Vertex.Work",
+      "_id": "abcdef124567890"
+      "slug": "work-title-1", 
+      "title": "Work Title 1"
+    }, 
+    {
+      "_cls": "Vertex.Category",
+      "_id": "abcdef124567890"
+      "slug": "category-1", 
+      "title": "Category 1"
+    },
+    {
+      "_cls": "Vertex.Tag",
+      "_id": "abcdef124567890"
+      "slug": "tag-1", 
+      "title": "Tag 1"
+    }
+  ]
+}
+
+```
+
+------------------------------------------------
+
+**`/body/{id}`**
+```
+{
+  "_id": "abcdef124567890", 
+  "_cls": "Vertex.Category",
+  "title": "Sculpture", 
+  "slug": "sculpture", 
+  "predset": [],
+  "succset": [
+    {
+      "_cls": "Vertex.Work",
+      "_id": "abcdef124567890"
+      "slug": "work-title-1", 
+      "title": "Work Title 1"
+    }, 
+    {
+      "_cls": "Vertex.Category",
+      "_id": "abcdef124567890"
+      "slug": "category-1", 
+      "title": "Category 1"
+    },
+    {
+      "_cls": "Vertex.Tag",
+      "_id": "abcdef124567890"
+      "slug": "tag-1", 
+      "title": "Tag 1"
+    }
+  ]
+}
+```
+
+**`PUT /category/{id}/succset`**
+
+------------------------------------------------
 
 **`/category/`**
 ```
 [
   {
-    "archtype": "category",
-    "_id": "708b4f7325f200"
+    "_cls": "Vertex.Category",
+    "_id": "abcdef124567890"
     "slug": "category-1", 
     "title": "Category 1"
   },
   {
-    "archtype": "category",
-    "_id": "708b4f7325f200"
+    "_cls": "Vertex.Category",
+    "_id": "abcdef124567890"
     "slug": "category-2", 
     "title": "Category 2"
   }
@@ -26,26 +93,27 @@
 **`/category/{id}`**
 ```
 {
-  "_id": "537226708b4f7325f20004c3", 
-  "archtype": "category",
+  "_id": "abcdef124567890", 
+  "_cls": "Vertex.Category",
   "title": "Sculpture", 
   "slug": "sculpture", 
-  "subset": [
+  "predset": [],
+  "succset": [
     {
-      "archtype": "work",
-      "_id": "708b4f7325f200"
+      "_cls": "Vertex.Work",
+      "_id": "abcdef124567890"
       "slug": "work-title-1", 
       "title": "Work Title 1"
     }, 
     {
-      "archtype": "category",
-      "_id": "708b4f7325f200"
+      "_cls": "Vertex.Category",
+      "_id": "abcdef124567890"
       "slug": "category-1", 
       "title": "Category 1"
     },
     {
-      "archtype": "tag",
-      "_id": "708b4f7325f200"
+      "_cls": "Vertex.Tag",
+      "_id": "abcdef124567890"
       "slug": "tag-1", 
       "title": "Tag 1"
     }
@@ -53,20 +121,22 @@
 }
 ```
 
+**`PUT /category/{id}/succset`**
+
 ------------------------------------------------
 
 **`/tag/`**
 ```
 [
   {
-    "archtype": "tag",
-    "_id": "708b4f7325f200"
+    "_cls": "Vertex.Tag",
+    "_id": "abcdef124567890"
     "slug": "tag-1", 
     "title": "Tag 1"
   },
   {
-    "archtype": "tag",
-    "_id": "708b4f7325f200"
+    "_cls": "Vertex.Tag",
+    "_id": "abcdef124567890"
     "slug": "tag-2", 
     "title": "Tag 2"
   }
@@ -78,57 +148,63 @@
 **`/tag/{id}`**
 ```
 {
-  "_id": "537226708b4f7325f20004c3",
-  "archtype": "tag",
-  "title": "Metallurgy", 
-  "slug": "metallurgy", 
-  "subset": [
+  "_id": "537226abcdef12456789004c3",
+  "_cls": "tag",
+  "title": "Tag-1", 
+  "slug": "tag-1", 
+  "predset": [],
+  "succset": [
     {
-      "archtype": "work",
-      "_id": "708b4f7325f200"
+      "_cls": "Vertex.Work",
+      "_id": "abcdef124567890"
       "slug": "work-title-1", 
       "title": "Work Title 1"
     }, 
     {
-      "archtype": "category",
-      "_id": "708b4f7325f200"
+      "_cls": "category",
+      "_id": "abcdef124567890"
       "slug": "category-1", 
       "title": "Category 1"
     },
     {
-      "archtype": "tag",
-      "_id": "708b4f7325f200"
+      "_cls": "tag",
+      "_id": "abcdef124567890"
       "slug": "tag-1", 
       "title": "Tag 1"
     }
   ]
 }
 ```
+**`PUT /tag/{id}/succset`**
+
 ------------------------------------------------
 
 **`/work/{id}`**
 ```
 {
-  "_id": "537226708b4f7325f20004c3", 
-  "archtype": "work",
+  "_id": "537226abcdef12456789004c3", 
+  "_cls": "Vertex.Work",
   "title": "Work 1", 
   "slug": "work-1", 
-  "media": [
+  "predset": [],
+  "succset": [
     {
-      "archtype": "photo",
-      "_id": "708b4f7325f200"
+      "_cls": "Vertex.Medium.Photo",
+      "_id": "abcdef124567890"
       "url": "s3.amazon.com/fdasdfdw", 
       "caption": "Photo 1"
     }, 
     {
-      "archtype": "video",
-      "_id": "708b4f7325f200",
+      "_cls": "Vertex.Medium.Video",
+      "_id": "abcdef124567890",
       "url": "vimeo.com/ffadfasf", 
       "caption": "Video 1"
     }
   ]
 }
 ```
+
+**`PUT /work/{id}/succset`**
 
 **`/event/`**
 ```
@@ -137,29 +213,4 @@
 **`/event/{id}`**
 ```
 {that: true}
-```
-
-## media
-
-**/photo/{id}**
-```
-{
-  "_id": "b4f7325f20537226708004c3", 
-  "archtype": "photo",
-  "href": "http://s3.amazonaws.com/ajdkfjdriouewu",
-  "title": "Photo 1"
-}
-```
-
-------------------------------------------------
-
-**`/video/{id}`**
-```
-{
-  "_id": "b4f7325f20537226708004c3",
-  "archtype": "video",
-  "href": "http://vimeo.com/138463",
-  "title": "Video 1",
-
-}
 ```
