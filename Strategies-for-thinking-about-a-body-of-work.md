@@ -1,5 +1,5 @@
-# Document to assist artists in using Lime to bind their work together
-This document should evolve to cover various strategies for artists to approach the interface
+# Using Lime to bind work together
+This document will evolve to cover various strategies for artists to approach the interface. Interviews with several artists will be necessary to improve the quality.
 
 ## Division
 In the landscape of your work, pick two or more entry points into your body of work.
