@@ -1,4 +1,4 @@
-# Using Lime to bind work together'
+# Using Lime to bind work together
 Lime is an in-browser organization tool intended to assist in documenting work, specifically image-based documenting.
 
 This document will evolve to cover various strategies for artists to approach the interface. Interviews with several artists will be necessary to improve the quality.
