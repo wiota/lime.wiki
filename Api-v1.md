@@ -1,5 +1,5 @@
 # /api/v1
-The first version of our API.
+The first version of our Lime API.
 ## Vertices
 These are operations which modify the Vertices.
 ### Retrieving the Body Vertex
